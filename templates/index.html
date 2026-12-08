@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="Build and download a polished, shareable professional profile card.">
+  <title>Profile Card Generator | VirtualWorks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Profile Card Generator home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.4 9.6 20.5 12l-6.1 2.4L12 20.5l-2.4-6.1L3.5 12l6.1-2.4L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="18.5" cy="5.5" r="1" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy"><strong>VirtualWorks</strong><span>CREATOR STUDIO</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="header-caption">A little more you, professionally.</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.22-6.22-1.42 1.42M6.7 17.3l-1.42 1.42m13.44 0-1.42-1.42M6.7 6.7 5.28 5.28" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.6 15.2A8 8 0 0 1 8.8 4.4 8.5 8.5 0 1 0 19.6 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT INTRO, BEAUTIFULLY DONE</div>
+        <h1 id="page-title">Profile Card <span>Generator</span></h1>
+        <p>Bring your professional story together in one card worth sharing.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <div class="heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c0-3.3 3.13-5.5 7-5.5s7 2.2 7 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div><h2 id="form-title">Your details</h2><p>Make it personal. Make it yours.</p></div>
+          </div>
+
+          <form id="profile-form" novalidate>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="full-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="full-name" name="full_name" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Alex Morgan" required aria-describedby="error-full_name">
+                <span class="field-error" id="error-full_name"></span>
+              </div>
+              <div class="field field-full">
+                <label for="designation">Professional designation <span class="optional-mark">OPTIONAL</span></label>
+                <input id="designation" name="designation" type="text" maxlength="100" placeholder="e.g. Product Designer">
+                <span class="field-error" id="error-designation"></span>
+              </div>
+              <div class="field field-full">
+                <label for="bio">About me <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="bio" name="bio" rows="3" maxlength="500" placeholder="A short introduction that sounds like you..." required aria-describedby="bio-count error-bio"></textarea>
+                <div class="field-meta"><span class="field-error" id="error-bio"></span><span id="bio-count">0 / 500</span></div>
+              </div>
+              <div class="field field-full">
+                <label for="image-url">Profile image URL <span class="optional-mark">OPTIONAL</span></label>
+                <div class="input-with-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.7" stroke="currentColor" stroke-width="1.5"/><path d="m5 17 4-4 3 3 2-2 5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <input id="image-url" name="image_url" type="url" maxlength="2048" placeholder="https://example.com/photo.jpg" aria-describedby="error-image_url">
+                </div>
+                <span class="field-error" id="error-image_url"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span class="optional-mark">OPTIONAL</span></label>
+                <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="alex@example.com" aria-describedby="error-email">
+                <span class="field-error" id="error-email"></span>
+              </div>
+              <div class="field">
+                <label for="location">Location <span class="optional-mark">OPTIONAL</span></label>
+                <input id="location" name="location" type="text" maxlength="120" autocomplete="address-level2" placeholder="e.g. Austin, TX" aria-describedby="error-location">
+                <span class="field-error" id="error-location"></span>
+              </div>
+              <div class="field field-full">
+                <label for="skills">Skills <span class="optional-mark">OPTIONAL</span></label>
+                <input id="skills" name="skills" type="text" maxlength="500" placeholder="e.g. UI Design, Research, Figma" aria-describedby="skills-hint error-skills">
+                <div class="field-meta"><span class="hint" id="skills-hint">Separate each skill with a comma.</span><span class="field-error" id="error-skills"></span></div>
+              </div>
+              <div class="field">
+                <label for="linkedin-url">LinkedIn <span class="optional-mark">OPTIONAL</span></label>
+                <input id="linkedin-url" name="linkedin_url" type="url" maxlength="2048" placeholder="https://linkedin.com/in/you" aria-describedby="error-linkedin_url">
+                <span class="field-error" id="error-linkedin_url"></span>
+              </div>
+              <div class="field">
+                <label for="github-url">GitHub <span class="optional-mark">OPTIONAL</span></label>
+                <input id="github-url" name="github_url" type="url" maxlength="2048" placeholder="https://github.com/you" aria-describedby="error-github_url">
+                <span class="field-error" id="error-github_url"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" id="generate-button" type="submit">
+                <span class="button-spinner" aria-hidden="true"></span>
+                <svg class="button-sparkle" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span class="button-label">Generate my card</span>
+              </button>
+              <button class="button button-quiet" id="reset-button" type="reset">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.5h15m-13 0 .8 12h10.4l.8-12M9 7.5V5h6v2.5m-4 3v5m2 0v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Start over
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="preview-heading">
+            <div><div class="preview-kicker">THE PREVIEW</div><h2 id="preview-title">Your profile card</h2></div>
+            <span class="live-badge"><span></span> LIVE PREVIEW</span>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <div class="empty-state" id="empty-state">
+              <div class="empty-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="art-sparkle sparkle-one">✦</div><div class="art-sparkle sparkle-two">✧</div>
+                <div class="empty-avatar">
+                  <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="23" r="11" stroke="currentColor" stroke-width="2.4"/><path d="M12 55c0-10 8.95-17 20-17s20 7 20 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <h3>A little space for your story</h3>
+              <p>Fill in your details and your card will appear here, ready to share with the world.</p>
+              <span class="empty-hint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 4 6 6-6 6-6-6 6-6Zm0 10v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Your preview will show up here</span>
+            </div>
+
+            <article class="profile-card" id="profile-card" aria-label="Generated profile card" hidden>
+              <div class="card-cover"><span class="cover-orb cover-orb-one"></span><span class="cover-orb cover-orb-two"></span><span class="cover-star">✦</span></div>
+              <div class="card-content">
+                <div class="avatar-frame">
+                  <img class="profile-avatar" id="card-avatar" alt="Profile portrait" hidden>
+                  <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true"></div>
+                </div>
+                <h3 class="card-name" id="card-name"></h3>
+                <p class="card-designation" id="card-designation" hidden></p>
+                <p class="card-location" id="card-location" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+                  <span></span>
+                </p>
+                <p class="card-bio" id="card-bio"></p>
+                <div class="card-skills" id="card-skills" hidden></div>
+                <div class="card-divider"></div>
+                <div class="card-footer">
+                  <span class="card-email" id="card-email" hidden></span>
+                  <div class="social-links" id="social-links"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="preview-actions" id="preview-actions" hidden>
+            <button class="button button-outline" id="edit-button" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5 5 5M4 20l4.3-.9L19 8.4 15.6 5 5 15.7 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Edit details
+            </button>
+            <button class="button button-download" id="download-button" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download PNG
+            </button>
+          </div>
+          <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Your details are processed securely and never stored.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="page-footer"><span>MADE FOR YOUR NEXT BIG INTRO</span><span>VIRTUALWORKS <span class="footer-dot">•</span> FULL STACK DEVELOPMENT</span></footer>
+  </div>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+</body>
+</html>
