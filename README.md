@@ -87,7 +87,7 @@ Non-JSON requests return `415`; malformed JSON and invalid request bodies return
 
 ## Installation and execution
 
-From the project directory, create and activate a virtual environment and install Flask:
+From the project directory, create and activate a virtual environment and install the dependencies:
 
 **Windows PowerShell**
 
@@ -107,7 +107,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a browser. The development server runs with Flask's debug mode enabled; use a production WSGI server when deploying.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a browser. The development server runs with Flask's debug mode enabled; Render runs the production app with Gunicorn.
 
 ## Quick API check
 
@@ -123,3 +123,13 @@ $body = @{
 Invoke-RestMethod -Uri http://127.0.0.1:5000/api/profile `
   -Method Post -ContentType "application/json" -Body $body
 ```
+
+## Public deployment
+
+The GitHub Pages site serves the static `index.html`; GitHub Pages cannot run Python or Flask. The profile form therefore sends its JSON request to a separately hosted Flask API.
+
+1. In Render, create a new Blueprint from this repository and deploy `render.yaml`. It creates the `vishwa-62-profile-card-api` web service and sets `PROFILE_ALLOWED_ORIGINS` to `https://vishwa-62.github.io`.
+2. The Pages frontend is configured for `https://vishwa-62-profile-card-api.onrender.com`. If Render assigns a different service URL, update the `profile-api-base` meta tag in the root `index.html` to that service's base URL.
+3. GitHub Pages is served from the repository root on `main`; the root `index.html` makes the profile generator load instead of rendering this README. After pushing changes, allow Pages a few minutes to redeploy.
+
+The free Render service may sleep when idle, so the first profile request after a period of inactivity can take a little longer.

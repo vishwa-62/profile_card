@@ -8,6 +8,8 @@ const emptyState = document.querySelector("#empty-state");
 const previewActions = document.querySelector("#preview-actions");
 const avatar = document.querySelector("#card-avatar");
 const avatarFallback = document.querySelector("#avatar-fallback");
+const profileApiBase = document.querySelector('meta[name="profile-api-base"]').content.trim().replace(/\/+$/, "");
+const profileApiEndpoint = profileApiBase ? `${profileApiBase}/api/profile` : "/api/profile";
 const fieldNames = [
   "full_name", "designation", "bio", "image_url", "email",
   "location", "skills", "linkedin_url", "github_url"
@@ -143,7 +145,7 @@ form.addEventListener("submit", async (event) => {
   const profileData = Object.fromEntries(new FormData(form).entries());
   setLoading(true);
   try {
-    const response = await fetch("/api/profile", {
+    const response = await fetch(profileApiEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(profileData)
